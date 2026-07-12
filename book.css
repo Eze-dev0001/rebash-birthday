@@ -1,0 +1,322 @@
+/* ===================================================
+   PROJECT: Birthday Package
+   PAGE   : Memory Book Theme Deck
+   AUTHOR : Samuel
+=================================================== */
+
+/* ===================================================
+   RESET & FOUNDATION VARIABLES
+=================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg-dark: #16161a;
+    --paper: #fffdf6;
+    --text-main: #242426;
+    --gold: #d9b44a;
+    --gold-dark: #b59232;
+    --spine: #3a2211;
+    --shadow-color: rgba(0, 0, 0, 0.4);
+}
+
+body {
+    min-height: 100vh;
+    background: radial-gradient(circle at center, #2e2e33, #0f0f12);
+    font-family: Georgia, serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    color: var(--paper);
+}
+
+/* ===================================================
+   BACKGROUND PARTICLES ENGINE
+=================================================== */
+#book-screen {
+    width: 100%;
+    height: 100vh;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+#particles {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+}
+
+.particle {
+    position: absolute;
+    background: rgba(217, 180, 74, 0.3);
+    border-radius: 50%;
+    animation: floatUp 8s infinite linear;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(105vh) translateX(0) scale(0.5); opacity: 0; }
+    50% { opacity: 0.8; }
+    100% { transform: translateY(-10vh) translateX(50px) scale(1.2); opacity: 0; }
+}
+
+/* ===================================================
+   BOOK COMPOSITION STRUCTURE
+=================================================== */
+#book {
+    position: relative;
+    width: min(95vw, 950px);
+    height: min(80vh, 580px);
+    background: var(--paper);
+    border-radius: 4px 16px 16px 4px;
+    box-shadow: 0 30px 60px var(--shadow-color), inset 15px 0 20px rgba(0,0,0,0.05);
+    display: flex;
+    z-index: 5;
+    overflow: hidden;
+}
+
+/* Hardcover bounding spine look */
+#book-spine {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 18px;
+    height: 100%;
+    background: linear-gradient(90deg, #1f1107, var(--spine), #4d301c);
+    box-shadow: 2px 0 10px rgba(0,0,0,0.3);
+    z-index: 10;
+}
+
+#pages {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+/* ===================================================
+   INDIVIDUAL SLIDING PAGES
+=================================================== */
+.page {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease, visibility 0.6s;
+    padding: 40px 40px 40px 50px;
+    background: var(--paper);
+    overflow: hidden; /* Safely retains internal elements */
+}
+
+.page.active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(0);
+}
+
+.page-content {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    gap: 40px;
+    overflow-y: auto; /* Fixes text overflowing page lines */
+    padding-right: 5px; 
+    scroll-behavior: smooth;
+}
+
+.left-column, .right-column {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0; /* Prevents text elements from breaking flexbox width constraints */
+}
+
+/* ===================================================
+   CONTENT MODULES & GALLERY TRIGGERS
+=================================================== */
+h1 {
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    color: var(--gold-dark);
+    margin-bottom: 5px;
+    line-height: 1.1;
+}
+
+h2 {
+    font-size: clamp(1.4rem, 3vw, 2.2rem);
+    color: var(--text-main);
+    letter-spacing: 2px;
+    font-family: monospace;
+}
+
+.typing-text {
+    color: var(--text-main);
+    font-size: clamp(1.05rem, 1.8vw, 1.3rem);
+    line-height: 1.7;
+    font-style: italic;
+    min-height: 50px;
+}
+
+/* Picture Frame Elements */
+.photo-frame {
+    width: 100%;
+    max-width: 360px;
+    aspect-ratio: 4/5;
+    background: #ffffff;
+    padding: 12px 12px 24px 12px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    border: 1px solid rgba(0,0,0,0.05);
+    transition: transform 0.3s ease;
+}
+
+.photo-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Unique scrapbook-style tilts for individual page pictures */
+.page[data-page="2"] .photo-frame {
+    transform: rotate(-3deg);
+}
+
+.page[data-page="3"] .photo-frame {
+    transform: rotate(2.5deg);
+}
+
+.page[data-page="4"] .photo-frame {
+    transform: rotate(-1.5deg);
+}
+
+/* Action Trigger Button */
+#gallery-button {
+    margin-top: 25px;
+    align-self: flex-start;
+    padding: 14px 30px;
+    background: var(--gold-dark);
+    color: white;
+    border: none;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: background 0.2s, transform 0.1s;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+#gallery-button:hover { background: var(--gold); transform: translateY(-2px); }
+#gallery-button:active { transform: translateY(0); }
+
+/* ===================================================
+   NAVIGATION & UTILITIES OVERLAYS
+=================================================== */
+#page-indicator {
+    margin-top: 25px;
+    font-family: monospace;
+    font-size: 1rem;
+    letter-spacing: 2px;
+    color: rgba(255,255,255,0.7);
+    z-index: 5;
+}
+
+#navigation {
+    margin-top: 15px;
+    display: flex;
+    gap: 30px;
+    z-index: 5;
+}
+
+#navigation button {
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.3);
+    color: var(--paper);
+    padding: 10px 24px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    cursor: pointer;
+    border-radius: 20px;
+    transition: all 0.2s ease;
+}
+
+#navigation button:hover {
+    background: var(--paper);
+    color: var(--bg-dark);
+}
+
+/* Music Control interface button */
+#music-button {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.95);
+    border: none;
+    font-size: 22px;
+    cursor: pointer;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s, background 0.2s;
+    z-index: 100;
+}
+
+#music-button:hover { transform: scale(1.08); }
+
+/* Rhythm pulse status ring sequence */
+#music-button.playing {
+    animation: rhythmPulse 2s infinite ease-in-out;
+    background: #ffffff;
+}
+
+@keyframes rhythmPulse {
+    0% { box-shadow: 0 0 0 0 rgba(217, 180, 74, 0.7); }
+    70% { box-shadow: 0 0 0 15px rgba(217, 180, 74, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(217, 180, 74, 0); }
+}
+
+/* ===================================================
+   MOBILE LAYOUT CONSTRAINTS
+=================================================== */
+@media screen and (max-width: 768px) {
+    #book { 
+        height: min(85vh, 650px); 
+    }
+    .page { 
+        padding: 25px 25px 25px 35px; 
+    }
+    .page-content { 
+        flex-direction: column; 
+        gap: 20px;
+        justify-content: flex-start; /* Stacks components cleanly from the top */
+    }
+    .left-column, .right-column {
+        flex: none;
+        width: 100%;
+    }
+    .photo-frame { 
+        max-width: 180px; 
+        margin: 0 auto; 
+        padding-bottom: 15px; 
+    }
+    .typing-text {
+        font-size: 15px;
+        line-height: 1.6;
+    }
+}

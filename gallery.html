@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Samuel">
+    <title>Memory Gallery | Rebash</title>
+    <style>
+        /* ==========================================
+           RESET & BASE THEME
+        ========================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: radial-gradient(circle at top, #303030, #111111);
+            font-family: Georgia, serif;
+            color: #fffdf6;
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-x: hidden;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        header h1 {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            color: #d9b44a;
+            margin-bottom: 10px;
+            text-shadow: 0 4px 10px rgba(0,0,0,0.5);
+        }
+
+        header p {
+            font-size: clamp(1rem, 2vw, 1.2rem);
+            color: rgba(255, 255, 255, 0.7);
+            font-style: italic;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            color: #d9b44a;
+            margin: 60px 0 20px 0;
+            font-family: inherit;
+            text-align: center;
+            width: 100%;
+            border-bottom: 1px dashed rgba(217, 180, 74, 0.3);
+            padding-bottom: 10px;
+        }
+
+        /* ==========================================
+           GALLERY GRID (POLAROIDS)
+        ========================================== */
+        .gallery-container {
+            width: 100%;
+            max-width: 1200px;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 40px;
+            padding: 20px;
+        }
+
+        .polaroid {
+            background: #fffdf6;
+            padding: 16px 16px 24px 16px;
+            border-radius: 2px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease;
+            cursor: pointer;
+            position: relative;
+            transform: rotate(var(--rotation, 2deg));
+        }
+
+        .polaroid:nth-child(even) { --rotation: -3deg; }
+        .polaroid:nth-child(3n) { --rotation: 1.5deg; }
+        .polaroid:nth-child(4n) { --rotation: -1.5deg; }
+
+        .polaroid:hover {
+            transform: scale(1.08) rotate(0deg) translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+            z-index: 10;
+        }
+
+        .polaroid::after {
+            content: "🔊 Play Note";
+            position: absolute;
+            bottom: 5px;
+            right: 10px;
+            font-family: monospace;
+            font-size: 0.65rem;
+            color: #888;
+            opacity: 0.6;
+        }
+
+        .photo-wrapper {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            overflow: hidden;
+            background: #eae6df;
+            border: 1px solid rgba(0,0,0,0.05);
+            margin-bottom: 15px;
+        }
+
+        .photo-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .caption {
+            color: #2c2c2c;
+            text-align: center;
+            font-size: 1.1rem;
+            font-weight: bold;
+            font-family: 'Courier New', Courier, monospace;
+        }
+
+        /* ==========================================
+           WISH WALL (STICKY NOTES WITH WHITE BORDERS)
+        ========================================== */
+        .wish-wall {
+            width: 100%;
+            max-width: 1200px;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 30px;
+            padding: 20px;
+        }
+
+        .sticky-note {
+            padding: 20px;
+            min-height: 220px;
+            border: 8px solid #ffffff;
+            border-radius: 4px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+            transform: rotate(var(--note-rotation, -1.5deg));
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: default;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .sticky-note:nth-child(even) { 
+            --note-rotation: 2deg; 
+            background: #ff7eb9; 
+            color: #ffffff; 
+        }
+        .sticky-note:nth-child(3n) { 
+            --note-rotation: -2.5deg; 
+            background: #7afcff; 
+            color: #232323; 
+        }
+        .sticky-note:nth-child(4n) { 
+            --note-rotation: 1deg; 
+            background: #fff740; 
+            color: #232323; 
+        }
+
+        .sticky-note:hover {
+            transform: scale(1.05) rotate(0deg);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5);
+            z-index: 5;
+        }
+
+        .sticky-note p {
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 1.05rem;
+            line-height: 1.4;
+            font-weight: bold;
+        }
+
+        .sticky-note .signature {
+            text-align: right;
+            margin-top: 15px;
+            font-size: 0.95rem;
+            font-style: italic;
+            display: block;
+            font-weight: bold;
+        }
+
+        /* ==========================================
+           BACK BUTTON
+        ========================================== */
+        .back-button {
+            margin-top: 60px;
+            background: #5d3418;
+            color: #fffdf6;
+            border: none;
+            padding: 14px 32px;
+            font-family: inherit;
+            font-size: 1rem;
+            cursor: pointer;
+            border-radius: 6px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+            text-decoration: none;
+            transition: background 0.2s ease, transform 0.1s ease;
+        }
+
+        .back-button:hover { background: #8a5527; }
+        .back-button:active { transform: scale(0.96); }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Captured Moments</h1>
+        <p>Click any photo to listen to a special birthday message! ✨</p>
+    </header>
+
+    <!-- POLAROID GRID -->
+    <main class="gallery-container">
+        <!-- Card 1 -->
+        <div class="polaroid" onclick="playAudio('beatdreamer-happy-birthday-in-english-male-15023.mp3')">
+            <div class="photo-wrapper">
+                <img src="./IMG-20260711-WA0044.jpg" alt="Memory 1">
+            </div>
+            <p class="caption">Smiling bright ✨</p>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="polaroid" onclick="playAudio('shidenbeatsmusic-happy-birthday-to-you-bossa-nova-style-arrangement-21399.mp3')">
+            <div class="photo-wrapper">
+                <img src="./IMG-20260711-WA0042.jpg" alt="Memory 2">
+            </div>
+            <p class="caption">Special Day 🎂</p>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="polaroid" onclick="playAudio('magiaz-baby_laughter-443173.mp3')">
+            <div class="photo-wrapper">
+                <img src="./IMG-20260711-WA0043.png" alt="Memory 3">
+            </div>
+            <p class="caption">Inspirational 🌟</p>
+        </div>
+
+        <!-- Card 4 (Added back with the new layout target) -->
+        <div class="polaroid" onclick="playAudio('alex-morgan-birthday-545484.mp3')">
+            <div class="photo-wrapper">
+                <!-- Replace 'your-new-image.jpg' with your filename -->
+                <img src="./IMG-20260711-WA0044.jpg" alt="Memory 4">
+            </div>
+            <p class="caption">Cheers to 2026!🥂</p>
+        </div>
+    </main>
+
+    <!-- VIRTUAL WISH WALL -->
+    <div class="section-title">Messages From Loved Ones</div>
+    
+    <section class="wish-wall">
+        <div class="sticky-note">
+            <p>"Thank you for being such an incredible mentor this year. Your patience makes all the difference!"</p>
+            <span class="signature">- Alex</span>
+        </div>
+        
+        <div class="sticky-note">
+            <p>"Happy Birthday Rebash! Wishing you absolute joy, success, and endless lines of clean code."</p>
+            <span class="signature">- Sarah M.</span>
+        </div>
+
+        <div class="sticky-note">
+            <p>"To the best tutor ever: May this year bring you as much inspiration as you give to all of us daily!"</p>
+            <span class="signature">- Samuel</span>
+        </div>
+    </section>
+
+    <a href="index.html" class="back-button">◀ Read Book Again</a>
+
+    <!-- CONFETTI ENGINE & AUDIO SCRIPT -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script>
+        document.addEventListener('click', (e) => {
+            if(e.target.tagName === 'A' || e.target.tagName === 'BUTTON') return;
+            confetti({
+                particleCount: 15,
+                angle: 90,
+                spread: 50,
+                origin: { x: e.clientX / window.innerWidth, y: e.clientY / window.innerHeight }
+            });
+        });
+
+        let currentAudio = null;
+        function playAudio(audioPath) {
+            if(currentAudio) {
+                currentAudio.pause();
+            }
+            currentAudio = new Audio(audioPath);
+            currentAudio.play().catch(() => {
+                console.log("Audio clip not verified or user gesture block handled.");
+            });
+        }
+    </script>
+</body>
+</html>

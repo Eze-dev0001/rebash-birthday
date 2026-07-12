@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- ==========================================
+         BASIC SETTINGS
+    =========================================== -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Samuel">
+    <meta name="description" content="Interactive Digital Birthday Story Book">
+    <title>Memory Book | Rebash</title>
+    <link rel="stylesheet" href="book.css">
+</head>
+
+<body>
+
+<!-- ==========================================
+     BOOK SCREEN
+========================================== -->
+<main id="book-screen">
+
+    <!-- Floating Effects -->
+    <div id="particles"></div>
+
+    <!-- ======================================
+         BOOK
+    ======================================= -->
+    <section id="book">
+
+        <!-- Book Spine -->
+        <div id="book-spine"></div>
+
+        <!-- Book Pages -->
+        <div id="pages">
+
+            <!-- ==================================
+                 COVER PAGE (Page 1)
+            =================================== -->
+            <section class="page active" data-page="1">
+                <div class="page-content">
+                    <div class="left-column">
+                        <h1>Happy Birthday</h1>
+                        <h2>REBASH</h2>
+                    </div>
+                    <div class="right-column">
+                        <p class="typing-text"></p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================================
+                 PAGE 2
+            =================================== -->
+            <section class="page" data-page="2">
+                <div class="page-content">
+                    <div class="left-column">
+                        <div class="photo-frame">
+                            <img src="./IMG-20260711-WA0044.jpg" alt="Rebash">
+                        </div>
+                    </div>
+                    <div class="right-column">
+                        <p class="typing-text"></p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================================
+                 PAGE 3
+            =================================== -->
+            <section class="page" data-page="3">
+                <div class="page-content">
+                    <div class="left-column">
+                        <div class="photo-frame">
+                            <img src="./IMG-20260711-WA0042.jpg" alt="Rebash">
+                        </div>
+                    </div>
+                    <div class="right-column">
+                        <p class="typing-text"></p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================================
+                 PAGE 4
+            =================================== -->
+            <section class="page" data-page="4">
+                <div class="page-content">
+                    <div class="left-column">
+                        <div class="photo-frame">
+                            <img src="./IMG-20260711-WA0043.png" alt="Rebash">
+                        </div>
+                    </div>
+                    <div class="right-column">
+                        <p class="typing-text"></p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================================
+                 FINAL PAGE (Page 5)
+            =================================== -->
+            <section class="page" data-page="5">
+                <div class="page-content">
+                    <div class="left-column">
+                        <h2>The End...</h2>
+                    </div>
+                    <div class="right-column">
+                        <p class="typing-text"></p>
+                        <button id="gallery-button">Continue</button>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </section>
+
+    <!-- ======================================
+         PAGE INDICATOR
+    ======================================= -->
+    <section id="page-indicator">
+        <span id="current-page">1</span> / <span id="total-pages">5</span>
+    </section>
+
+    <!-- ======================================
+         NAVIGATION
+    ======================================= -->
+    <nav id="navigation">
+        <button id="previous-button">◀ Previous</button>
+        <button id="next-button">Next ▶</button>
+    </nav>
+
+    <!-- ======================================
+         MUSIC BUTTON
+    ======================================= -->
+    <button id="music-button">🎵</button>
+
+    <!-- ======================================
+         AUDIO
+    ======================================= -->
+    <audio id="background-music" loop>
+        <source src="./waveloom-happy-ukulele-478610.mp3" type="audio/mpeg">
+    </audio>
+
+</main>
+
+<script src="book.js"></script>
+</body>
+</html>

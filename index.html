@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Samuel">
+    <meta name="description" content="A Digital Birthday Experience for Rejoyce (AKA Rebash)">
+    <title>Memory Vault | Rebash</title>
+    <link rel="stylesheet" href="boot.css">
+</head>
+<body>
+
+    <!-- Click interaction barrier bypasses browser audio auto-play locks -->
+    <div id="interaction-overlay">
+        <div class="overlay-box">
+            <h2>SYSTEM LOCKED</h2>
+            <p>Click anywhere to decrypt and initialize the gift...</p>
+            <span class="click-icon">🖱️</span>
+        </div>
+    </div>
+
+    <!-- Main Terminal Interface Container -->
+    <main id="boot-screen" style="display: none;">
+        <section id="terminal">
+            
+            <!-- Header Window controls -->
+            <header id="terminal-header">
+                <div class="window-buttons">
+                    <span class="window-btn red"></span>
+                    <span class="window-btn yellow"></span>
+                    <span class="window-btn green"></span>
+                </div>
+                <h1 id="system-title">Memory Vault Server v2.26</h1>
+            </header>
+
+            <!-- Console Terminal Workspace -->
+            <section id="terminal-body">
+                <span id="terminal-output"></span><span id="cursor" class="cursor">█</span>
+            </section>
+
+            <!-- Matrix Segment Progress Deck -->
+            <section id="loading-section">
+                <!-- Text elements placed above the bar for standard console syntax readouts -->
+                <div id="loading-details">
+                    <span id="loading-text">Task Status: Standing by...</span>
+                    <span id="loading-percent">0%</span>
+                </div>
+                <div id="loading-container">
+                    <!-- Segment blocks render directly inside this text anchor -->
+                    <div id="matrix-blocks">[░░░░░░░░░░]</div>
+                </div>
+            </section>
+
+            <!-- Action Button deck -->
+            <section id="button-section">
+                <button id="continue-btn">🎁 OPEN MY GIFT</button>
+            </section>
+
+        </section>
+    </main>
+
+    <script src="boot.js"></script>
+</body>
+</html>
